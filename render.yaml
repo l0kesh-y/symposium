@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: b2c-compiler
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: 18.20.2

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2C Compiler</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-mark">B2C</div>
+                <div class="logo-text">
+                    <div class="title">B2C Compiler</div>
+                    <div class="subtitle">Event-Mode Code Compiler</div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div class="status-pill" id="focusStatus">Focus: On</div>
+                <div class="status-pill warn" id="violationCount">Violations: 0</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="hero">
+            <div class="hero-copy">
+                <h1>B2C Compiler</h1>
+                <p>Run Java, C, C++, Python, and JavaScript with event-mode focus enforcement.</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-title">Event Mode</div>
+                <div class="hero-card-body">
+                    Prevent tab switching during exams. Fullscreen required. Switching tabs locks the session.
+                </div>
+            </div>
+        </div>
+
+        <section class="workspace">
+            <header class="workspace-header">
+                <div class="controls">
+                    <label class="control">
+                        <span>Language</span>
+                        <select id="language">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="c">C</option>
+                            <option value="cpp">C++</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="runBtn" class="primary" onclick="executeCode()">Run Code</button>
+                    <button class="ghost" onclick="clearOutput()">Clear Output</button>
+                </div>
+            </header>
+
+            <div class="panes">
+                <div class="pane">
+                    <div class="pane-title">Code</div>
+                    <textarea id="codeEditor" spellcheck="false" placeholder="Write your code here..."></textarea>
+                </div>
+                <div class="pane">
+                    <div class="pane-title">Input (stdin)</div>
+                    <textarea id="inputEditor" spellcheck="false" placeholder="Optional input data..."></textarea>
+                </div>
+            </div>
+
+            <div class="output">
+                <div class="pane-title">Output</div>
+                <div class="output-body">
+                    <pre id="output">Ready to execute code...</pre>
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>Executing code...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="lockOverlay" class="overlay" style="display: none;">
+        <div class="overlay-card">
+            <h2>Session Locked</h2>
+            <p id="lockReason">Focus violation detected.</p>
+            <div class="overlay-actions">
+                <button class="primary" onclick="resetSession()">Reset Session</button>
+            </div>
+            <div class="overlay-note">
+                Event Mode cannot fully prevent tab switching, but it will lock the session when it happens.
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
