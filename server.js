@@ -18,12 +18,14 @@ app.get("/", (req, res) => {
 const allowedLanguages = new Set(["python", "javascript", "java", "c", "cpp"]);
 
 function buildPrompt(language, code, inputData) {
+  const javaNote = language === "java" ? "Assume the file name is Main.java and the public class is Main." : "";
   return `You are a precise code execution simulator.
 Return ONLY a JSON object with this schema:
 {"status":"ok"|"error","output":"<exact program output or exact compiler/runtime error>"}
 Do not wrap in markdown. Do not add commentary.
 
 Language: ${language}
+${javaNote}
 Code:
 ${code}
 
@@ -33,10 +35,12 @@ ${inputData ? inputData : "No input provided"}
 Rules:
 1. Execute as a real compiler/interpreter would
 2. Preserve exact error formats (tracebacks, compiler output, etc.)
-3. For Java: class name Main, compile with javac then run with java
+3. For Java: class name Main, file name Main.java, compile with javac then run with java
 4. For C/C++: compile with gcc/g++ then run
 5. If success, output should be ONLY the program output
 6. If error, output should be ONLY the error text
+7. Do NOT describe compilation steps or show commands
+8. Do NOT include any markdown
 
 Respond with JSON only.`;
 }
@@ -70,6 +74,9 @@ function cleanOutput(text) {
     if (trimmed.toLowerCase().startsWith("code:")) return false;
     if (trimmed.toLowerCase().startsWith("language:")) return false;
     if (trimmed.toLowerCase().startsWith("input")) return false;
+    if (trimmed.toLowerCase().startsWith("step")) return false;
+    if (trimmed.toLowerCase().startsWith("compilation")) return false;
+    if (trimmed.toLowerCase().startsWith("execution")) return false;
     return true;
   }).join("\n");
   return cleaned.trim();
@@ -142,10 +149,10 @@ app.post("/compile", async (req, res) => {
       data.choices[0].message.content.trim() : "";
 
     const parsed = safeParseJson(raw);
-    if (parsed && typeof parsed.output === "string" && parsed.output.trim()) {
+    if (parsed && typeof parsed.output === "string") {
       const output = parsed.output.trim();
       const isError = parsed.status === "error";
-      return res.json({ output, isError });
+      return res.json({ output: output || "", isError });
     }
 
     const cleaned = cleanOutput(raw);

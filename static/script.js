@@ -68,6 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    const blockClipboard = (e) => {
+        e.preventDefault();
+        showNotice("Copy, cut, paste, and drop are disabled in the editor.");
+    };
+
+    elements.codeEditor.addEventListener("paste", blockClipboard);
+    elements.codeEditor.addEventListener("copy", blockClipboard);
+    elements.codeEditor.addEventListener("cut", blockClipboard);
+    elements.codeEditor.addEventListener("drop", blockClipboard);
+    elements.codeEditor.addEventListener("contextmenu", (e) => e.preventDefault());
+
     document.addEventListener("click", () => {
         if (!state.fullscreenRequested) {
             state.fullscreenRequested = true;
@@ -131,6 +142,11 @@ function requestFullscreen() {
     if (elem.requestFullscreen) {
         elem.requestFullscreen();
     }
+}
+
+function showNotice(message) {
+    elements.output.textContent = message;
+    elements.output.style.color = "#f97316";
 }
 
 async function executeCode() {
